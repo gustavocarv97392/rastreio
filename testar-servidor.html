@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testar Servidor - LogiTrack</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .test-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+        }
+        
+        .test-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+        
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+        
+        .result.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+        }
+        
+        .result h3 {
+            margin-bottom: 10px;
+        }
+        
+        .result pre {
+            background: rgba(0,0,0,0.1);
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+        
+        .steps {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .steps h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .steps ol {
+            margin-left: 20px;
+        }
+        
+        .steps li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Testar Servidor</h1>
+        <p class="subtitle">Verifique se o sistema está configurado corretamente</p>
+        
+        <button class="test-button" onclick="testarServidor()">
+            🚀 Testar Conexão com Servidor
+        </button>
+        
+        <div id="resultado" class="result"></div>
+        
+        <div class="steps">
+            <h3>📋 Checklist de Instalação</h3>
+            <ol>
+                <li>✅ Todos os arquivos foram enviados para o servidor?</li>
+                <li>✅ O arquivo <code>salvar-dados.php</code> está na mesma pasta?</li>
+                <li>✅ O arquivo <code>dados-encomendas.js</code> tem permissão 666?</li>
+                <li>✅ A URL foi configurada no <code>script-cadastro.js</code>?</li>
+                <li>✅ O servidor permite requisições POST?</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        async function testarServidor() {
+            const btn = document.querySelector('.test-button');
+            const resultado = document.getElementById('resultado');
+            
+            btn.disabled = true;
+            btn.textContent = '⏳ Testando...';
+            
+            resultado.style.display = 'none';
+            
+            try {
+                // Tenta fazer uma requisição de teste
+                const response = await fetch('salvar-dados.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        conteudo: '// Teste de conexão\nconst encomendasSalvas = [];',
+                        arquivo: 'dados-encomendas.js'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Sucesso!
+                    resultado.className = 'result success';
+                    resultado.innerHTML = `
+                        <h3>✅ Servidor Funcionando!</h3>
+                        <p>O sistema está configurado corretamente e pronto para uso.</p>
+                        <p><strong>Detalhes:</strong></p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <p style="margin-top: 15px;">
+                            <strong>Próximo passo:</strong> Acesse <a href="cadastro.html">cadastro.html</a> e teste cadastrando uma encomenda.
+                        </p>
+                    `;
+                } else {
+                    // Erro do servidor
+                    resultado.className = 'result error';
+                    resultado.innerHTML = `
+                        <h3>❌ Erro no Servidor</h3>
+                        <p>O servidor respondeu, mas houve um erro.</p>
+                        <p><strong>Resposta:</strong></p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <p style="margin-top: 15px;">
+                            <strong>Possíveis causas:</strong><br>
+                            - Permissões incorretas no arquivo dados-encomendas.js (deve ser 666)<br>
+                            - Pasta sem permissão de escrita<br>
+                            - Arquivo dados-encomendas.js não existe
+                        </p>
+                    `;
+                }
+                
+            } catch (error) {
+                // Erro de conexão
+                resultado.className = 'result error';
+                resultado.innerHTML = `
+                    <h3>❌ Erro de Conexão</h3>
+                    <p>Não foi possível conectar ao servidor.</p>
+                    <p><strong>Erro:</strong> ${error.message}</p>
+                    <p style="margin-top: 15px;">
+                        <strong>Possíveis causas:</strong><br>
+                        - O arquivo salvar-dados.php não foi enviado<br>
+                        - Você está testando localmente (precisa de um servidor PHP)<br>
+                        - Firewall ou mod_security bloqueando requisições<br>
+                        - CORS bloqueado pelo servidor
+                    </p>
+                    <p style="margin-top: 15px;">
+                        <strong>Solução:</strong> Faça upload de todos os arquivos para o servidor WordPress e teste de lá.
+                    </p>
+                `;
+            }
+            
+            resultado.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = '🔄 Testar Novamente';
+        }
+    </script>
+</body>
+</html>

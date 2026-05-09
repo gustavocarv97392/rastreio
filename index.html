@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreamento de Encomendas - LogiTrack</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="https://logitrack.online/wp-content/uploads/2026/03/LogiTrack.jpg" 
+                     alt="LogiTrack" 
+                     class="logo"
+                     onerror="this.style.display='none'; document.querySelector('.logo-fallback').style.display='block';">
+                <div class="logo-fallback" style="display: none;">
+                    <h2>LOGITRACK</h2>
+                </div>
+            </div>
+            
+            <!-- Título e Subtítulo -->
+            <div class="header-section">
+                <h1 class="main-title">Rastreamento de Encomenda</h1>
+                <p class="subtitle">Digite o código de rastreio para acompanhar sua entrega em tempo real</p>
+            </div>
+            
+            <!-- Caixa de Busca -->
+            <div class="search-section">
+                <div class="search-wrapper">
+                    <div class="search-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="codigoRastreio" 
+                        class="search-input" 
+                        placeholder="Digite o código de rastreio" 
+                        autofocus>
+                    <button class="search-button" onclick="consultarEncomenda()">
+                        <span>Consultar</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Resultado da Consulta -->
+            <div id="resultadoConsulta" class="result-section">
+                <!-- Resultado será exibido aqui -->
+            </div>
+            
+            <!-- Divisor -->
+            <div class="divider-section">
+                <div class="divider-line"></div>
+                <span class="divider-text">ou</span>
+                <div class="divider-line"></div>
+            </div>
+            
+            <!-- Botão Cadastrar (protegido por senha) -->
+            <a href="cadastro.html" class="register-button">
+                <i class="fas fa-plus-circle"></i>
+                <span>Área Administrativa</span>
+            </a>
+        </div>
+        
+        <!-- Rodapé -->
+        <div class="footer">
+            <p>Precisa de ajuda? <a href="#">Entre em contato</a></p>
+        </div>
+    </div>
+
+    <script src="config-dados.js"></script>
+    <script src="backup-dados-encomendas.js"></script>
+    <script src="dados-encomendas.js"></script>
+    <script src="script-consulta.js"></script>
+</body>
+</html>

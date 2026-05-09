@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════════
+📦 LISTA DE ARQUIVOS PARA UPLOAD NO WORDPRESS
+═══════════════════════════════════════════════════════════
+
+Faça upload de TODOS estes arquivos para a pasta /rastreio/ 
+no seu WordPress via WP File Manager:
+
+✅ ARQUIVOS OBRIGATÓRIOS:
+───────────────────────────────────────────────────────────
+
+1. index.html                  - Página de consulta pública
+2. cadastro.html               - Página de cadastro (com senha)
+3. style.css                   - Estilos do sistema
+4. script-consulta.js          - Lógica da consulta
+5. script-cadastro.js          - Lógica do cadastro
+6. dados-encomendas.js         - Dados salvos (IMPORTANTE!)
+7. salvar-dados.php            - Script PHP para salvar (IMPORTANTE!)
+
+✅ ARQUIVOS OPCIONAIS (para teste):
+───────────────────────────────────────────────────────────
+
+8. testar-servidor.html        - Página para testar se está funcionando
+
+📚 ARQUIVOS DE DOCUMENTAÇÃO (não precisa fazer upload):
+───────────────────────────────────────────────────────────
+
+- README.md                    - Documentação geral
+- INSTALACAO-WORDPRESS.md      - Guia de instalação
+- ARQUIVOS-PARA-UPLOAD.txt     - Este arquivo
+
+═══════════════════════════════════════════════════════════
+⚙️ CONFIGURAÇÕES NECESSÁRIAS APÓS O UPLOAD
+═══════════════════════════════════════════════════════════
+
+1. PERMISSÕES:
+   - dados-encomendas.js → 666 (rw-rw-rw-)
+   - Pasta /rastreio/    → 755 (rwxr-xr-x)
+
+2. EDITAR script-cadastro.js:
+   - Linha 5: Coloque a URL do seu site
+   - Linha 6: Confirme o caminho do arquivo
+   - Linha 24: Mude a senha padrão (123)
+
+3. TESTAR:
+   - Acesse: seu-site.com/rastreio/testar-servidor.html
+   - Clique em "Testar Conexão com Servidor"
+   - Se aparecer ✅ está funcionando!
+
+═══════════════════════════════════════════════════════════
+🔗 URLS DE ACESSO APÓS INSTALAÇÃO
+═══════════════════════════════════════════════════════════
+
+Consulta Pública:
+https://seu-site.com/rastreio/
+
+Cadastro (com senha):
+https://seu-site.com/rastreio/cadastro.html
+
+Teste do Servidor:
+https://seu-site.com/rastreio/testar-servidor.html
+
+═══════════════════════════════════════════════════════════
+✅ CHECKLIST FINAL
+═══════════════════════════════════════════════════════════
+
+[ ] Todos os 7 arquivos obrigatórios foram enviados
+[ ] Permissão 666 configurada em dados-encomendas.js
+[ ] URL configurada no script-cadastro.js
+[ ] Senha alterada para uma senha forte
+[ ] Testado com testar-servidor.html (✅ sucesso)
+[ ] Cadastrado uma encomenda de teste
+[ ] Verificado que dados-encomendas.js foi atualizado
+[ ] Consultado a encomenda de teste no index.html
+
+═══════════════════════════════════════════════════════════
+
+Pronto! Seu sistema está funcionando! 🎉
+
+Para suporte, consulte: INSTALACAO-WORDPRESS.md
